@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find easy recipes using ingredients you already have in your kitchen.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>What's in My Kitchen? — Recipe Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="What's in my kitchen home"><span class="brand-mark">✳</span><span>pantry<span class="brand-dot">.</span></span></a>
+    <nav><a href="#finder">Find recipes</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">☾ <span>Dark mode</span></button><button class="favorites-nav" id="showFavorites" type="button">♡ Saved <span id="savedCount">0</span></button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY RECIPE SIDEKICK</span>
+        <h1>Good food starts<br>with <em>what you have.</em></h1>
+        <p>Tell us what’s in your kitchen. We’ll find something delicious you can make without another trip to the store.</p>
+        <a class="hero-cta" href="#finder">Find my recipe <span>↓</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span> Simple ingredients. Happy plates.</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="Fresh colorful ingredients and a prepared meal on a table">
+        <div class="floating-card"><span class="floating-icon">🥑</span><span><strong>Less waste, more taste</strong><small>Make the most of your pantry</small></span></div>
+      </div>
+      <div class="hero-scribble" aria-hidden="true">made with what you have ✳</div>
+    </section>
+
+    <section class="finder-section" id="finder">
+      <div class="section-heading">
+        <div><span class="eyebrow">LET’S GET COOKING</span><h2>What’s in your kitchen?</h2></div>
+        <span class="step-label">01 <i> / 02</i></span>
+      </div>
+      <p class="section-intro">Choose the ingredients you have. You can select as many as you like.</p>
+      <div class="ingredient-toolbar">
+        <label class="search-box"><span>⌕</span><input id="ingredientSearch" type="search" placeholder="Search ingredients..." aria-label="Search ingredients"></label>
+        <button class="clear-btn" id="clearIngredients" type="button">Clear all</button>
+      </div>
+      <div class="ingredient-grid" id="ingredientGrid" aria-label="Available ingredients"></div>
+      <div class="selection-bar">
+        <div><strong id="selectedCount">0 ingredients selected</strong><span id="selectedSummary">Pick a few ingredients to get started</span></div>
+        <div class="selection-actions"><button class="surprise-btn" id="surpriseMe" type="button">✦ Surprise me</button><button class="find-btn" id="findRecipes" type="button">Find recipes <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="results-section" id="results">
+      <div class="results-heading">
+        <div><span class="eyebrow">MADE FOR YOUR PANTRY</span><h2 id="resultsTitle">Recipes you can make</h2><p id="resultsSubtitle">A little inspiration for your next meal.</p></div>
+        <label class="time-filter">Ready in
+          <select id="timeFilter" aria-label="Filter by cooking time"><option value="all">Any time</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select>
+        </label>
+      </div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>🥕</span><h3>No exact matches yet</h3><p>Try selecting a few more ingredients or choose “Any time”. There’s always something tasty to make.</p><button id="resetSearch" type="button">Start again</button></div>
+    </section>
+
+    <section class="tip-banner">
+      <div class="tip-icon">♻</div><div><span class="eyebrow">A LITTLE KITCHEN WISDOM</span><h3>Love your leftovers.</h3><p>Small ingredient swaps can make a whole new meal. Use what you have, waste a little less.</p></div>
+      <span class="tip-decoration">✳</span>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">✳</span><span>pantry<span class="brand-dot">.</span></span></a><p>Made for real kitchens and hungry people.</p><span>© 2026 Pantry Recipe Finder</span></footer>
+
+  <div class="modal-backdrop" id="recipeModal" hidden>
+    <article class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close recipe">×</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-content"><span class="eyebrow" id="modalMeta"></span><h2 id="modalTitle"></h2><p id="modalDescription"></p>
+        <div class="modal-columns"><div><h3>Ingredients</h3><ul id="modalIngredients"></ul></div><div><h3>Let’s make it</h3><ol id="modalSteps"></ol></div></div>
+        <button class="modal-save" id="modalSave" type="button">♡ Save this recipe</button>
+      </div>
+    </article>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
